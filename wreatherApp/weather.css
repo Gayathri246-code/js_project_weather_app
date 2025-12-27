@@ -1,0 +1,49 @@
+
+.card12{
+    width: 370px;
+    border-radius: 10px;
+    color: white;
+    padding: 20px 30px;
+    background: linear-gradient(135deg,rgb(110, 223, 125),aliceblue);
+    text-align: center;
+}
+.weather img{
+    width: 150px;
+}
+.details{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.col{
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+.col img{
+    width: 40px;
+    margin-right: 10px;
+}
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+}
+.search1 input {
+    padding: 10px;
+    width: 90%;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+button {
+    padding: 7px;
+    cursor: pointer;
+}
+.search1{
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
