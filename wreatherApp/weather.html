@@ -11,9 +11,12 @@
 </head>
 <body>
     <div class="card12">
-        <div class="search1">
+        <div class="search1" style="position: relative;">
             <input id="city" type="text" placeholder="Enter City Name Here" spellcheck="false">
-            <button onclick="getWeather()" type="button" class="btn btn-primary"><i class="fa fa-search"></i></button>
+            <button onclick="getWeather()" type="button">
+                <i class="fa fa-search"></i>
+            </button>
+            <ul id="suggestions"></ul>
         </div>
         <p id="error" style="color:red; text-align:center;"></p>
         <div class="weather">
@@ -41,6 +44,47 @@
 
 <script>
     document.querySelector(".weather").style.display= "none";
+    const suggestionBox=document.getElementById("suggestions");
+    cityInput=document.getElementById("city");
+
+    cityInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        e.preventDefault();   // stop page refresh
+        getWeather();
+    }
+});
+
+
+    cityInput.addEventListener("input", () => {
+    const query = cityInput.value.trim();
+
+    if (query.length < 2) {
+        suggestionBox.innerHTML = "";
+        return;
+    }
+
+    fetch(
+        `https://api.openweathermap.org/geo/1.0/direct?q=${query}&limit=5&appid=b9777306fc64d86f8d21830463f61525`
+    )
+        .then(res => res.json())
+        .then(data => {
+            suggestionBox.innerHTML = "";
+
+            data.forEach(city => {
+                const li = document.createElement("li");
+                li.textContent = `${city.name}, ${city.country}`;
+
+                li.onclick = () => {
+                    cityInput.value = city.name;
+                    suggestionBox.innerHTML = "";
+                    getWeather();
+                    cityInput.value=""
+                };
+
+                suggestionBox.appendChild(li);
+            });
+        });
+});
 
     function getWeather() {
     const city = document.getElementById("city").value;
@@ -63,6 +107,7 @@
             // }
         
             // console.log(data)
+
             document.getElementById("error").innerHTML=""
 
             document.getElementById("temp").innerHTML=data.main.temp+"°C";
@@ -96,6 +141,8 @@
             document.querySelector(".weather").style.display= "none"; 
             console.log("Something went wrong. Try again later.");
         });
+        cityInput.value=""
+        suggestionBox.innerHTML = "";
 }
 </script>
 </body>
